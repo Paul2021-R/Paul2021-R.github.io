@@ -82,7 +82,7 @@ lanes.forEach(cv=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoin
 world.add(laneLines);
 const ringMesh=new THREE.InstancedMesh(new THREE.TorusGeometry(.13,.012,6,28),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}),NL*G);
 const ringBase=[];
-lanes.forEach((cv,li)=>gateT.forEach((t,gi)=>{const p=cv.getPointAt(t),tan=cv.getTangentAt(t);dmy.position.copy(p);dmy.lookAt(p.clone().add(tan));dmy.scale.setScalar(1);dmy.updateMatrix();ringMesh.setMatrixAt(li*G+gi,dmy.matrix);ringMesh.setColorAt(li*G+gi,DIM);ringBase.push({p:p.clone(),q:dmy.quaternion.clone(),pulse:0});}));
+lanes.forEach((cv,li)=>gateT.forEach((t,gi)=>{const p=cv.getPointAt(t),tan=cv.getTangentAt(t);dmy.position.copy(p);dmy.lookAt(p.clone().add(tan));dmy.scale.setScalar(1);dmy.updateMatrix();ringMesh.setMatrixAt(li*G+gi,dmy.matrix);ringMesh.setColorAt(li*G+gi,DIM);ringBase.push({p:p.clone(),q:dmy.quaternion.clone(),v:0,st:0,pop:0,green:0});}));
 world.add(ringMesh);
 
 // 실: 사람→Chief, Chief→Lead, Lead→길
@@ -134,12 +134,13 @@ const recTarget=(s,o)=>o.set(Math.cos(s.phi)*cylRho,DB.y0+s.p*DB.gap+.05,Math.si
 const dbTopPt=new THREE.Vector3(0,dbTop,0);
 
 // 흐르는 점들: (1) Chief↔Lead 신호 (2) 길 위의 작업 (3) 저장소로 모이는 기록 · 올라가는 맥락
-const N1=small?120:220, N2=NL*2, N3=small?260:560;
+const N1=small?120:220, N2=NL, N3=small?260:560;
 const mkPoints=(n,size)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));
   const m=new THREE.PointsMaterial({size,map:whiteGlow,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});const p=new THREE.Points(g,m);world.add(p);return {g,m};};
 const P1=mkPoints(N1,.32), P2=mkPoints(N2,.26), P3=mkPoints(N3,.2);
 const sig=[...Array(N1)].map(()=>({l:Math.floor(rnd()*NL),t:rnd(),up:rnd()<.5,sp:.25+rnd()*.35}));
-const work=[...Array(N2)].map((_,i)=>({l:i%NL,u:rnd(),next:0,back:false,sp:.05+rnd()*.05}));
+// 길마다 작업 하나. 지나간 관문은 흰색으로 차오르고, 돌려보내지면 거꾸로 돌아가며 다시 꺼진다
+const work=[...Array(N2)].map((_,i)=>({l:i,u:rnd()*.9,next:0,back:false,sp:.05+rnd()*.04}));
 work.forEach(w=>{w.next=gateT.findIndex(t=>t>w.u);if(w.next<0)w.next=G;});
 const newRec=s=>{s.read=rnd()<.3;s.l=Math.floor(rnd()*NL);s.c=Math.floor(rnd()*3);s.a=rnd()*Math.PI*2;s.p=Math.floor(rnd()*DB.n);s.phi=rnd()*Math.PI*2;s.t=0;s.sp=.22+rnd()*.3;return s;};
 const ses=[...Array(N3)].map(()=>{const s=newRec({});s.t=rnd();return s;});
@@ -147,6 +148,9 @@ const endPt=lanes.map(cv=>cv.getPointAt(1)), dbIn=new THREE.Vector3();
 const bez=(a,b,c,t,o)=>{const u=1-t;o.set(u*u*a.x+2*u*t*b.x+t*t*c.x,u*u*a.y+2*u*t*b.y+t*t*c.y,u*u*a.z+2*u*t*b.z+t*t*c.z);return o;};
 
 const FOCUS_LEAD=5;
+// 관문 색: 회색 → 지나가면 흰색으로 차오름. 돌려보낸 관문은 빨강으로 남고, 한 단계 앞으로 물러났다가 다시 통과하면 파랑.
+// 여덟 개를 다 채우면 길 전체가 초록으로 빛나고 비운다
+const RED=new THREE.Color(0xE5534B), BLUE=new THREE.Color(0x4C8DF0), GREEN=new THREE.Color(0x46C37B);
 // 장면: 카메라 · 층 강조[사람,Chief,Lead,관문,저장소]
 const laneLocal=lanes[FOCUS_LEAD].getPointAt(.5);
 const shots=[
@@ -200,8 +204,10 @@ function frame(now){
   leads.forEach((l,k)=>{const hot=ch===3&&k===FOCUS_LEAD;dmy.position.copy(l.p);dmy.rotation.set(0,l.a+(reduce?0:now/3000),0);dmy.scale.setScalar(hot?1.9:1);dmy.updateMatrix();leadMesh.setMatrixAt(k,dmy.matrix);leadMesh.setColorAt(k,hot?INK:MID);});
   leadMesh.instanceMatrix.needsUpdate=true;leadMesh.instanceColor.needsUpdate=true;
   ringMesh.material.opacity=.06+.5*F[3];
-  ringBase.forEach((r,k)=>{r.pulse=Math.max(0,r.pulse-dt*2);const li=Math.floor(k/G),gi=k%G;const foc=li===FOCUS_LEAD&&ch===3;const s=(foc?1.25:1)*(1+r.pulse*.2);dmy.position.copy(r.p);dmy.quaternion.copy(r.q);dmy.scale.setScalar(s);dmy.updateMatrix();ringMesh.setMatrixAt(k,dmy.matrix);
-    col.copy(foc?INK:DIM).lerp(INK,r.pulse*.7);if(foc&&(gi===4||gi===6))col.copy(INK);ringMesh.setColorAt(k,col);});
+  ringBase.forEach((r,k)=>{const li=Math.floor(k/G),gi=k%G;
+    r.v+=((gi<work[li].next?1:0)-r.v)*Math.min(1,dt*(reduce?60:7));r.pop=Math.max(0,r.pop-dt*1.6);r.green=Math.max(0,r.green-dt*1.1);
+    dmy.position.copy(r.p);dmy.quaternion.copy(r.q);dmy.scale.setScalar(1+r.pop*.35+r.green*.25);dmy.updateMatrix();ringMesh.setMatrixAt(k,dmy.matrix);
+    col.copy(DIM).lerp(INK,r.v);if(r.st==='red')col.copy(RED);else if(r.st==='blue')col.copy(DIM).lerp(BLUE,r.v);if(r.green)col.lerp(GREEN,Math.min(1,r.green*1.3));ringMesh.setColorAt(k,col);});
   ringMesh.instanceMatrix.needsUpdate=true;ringMesh.instanceColor.needsUpdate=true;
   placeCylinder(now);
   dbLayers.forEach(d=>{if(!reduce)d.g.rotation.y+=dt*d.spin;d.disc.opacity=.02+.07*F[4];d.rim.opacity=.12+.55*F[4];d.hub.opacity=.1+.4*F[4];d.tracks.forEach(m=>m.opacity=.03+.16*F[4]);
@@ -216,12 +222,15 @@ function frame(now){
     P1.g.attributes.position.needsUpdate=P1.g.attributes.color.needsUpdate=true;}
   // (2) 길 위의 작업
   {const pa=P2.g.attributes.position.array,ca=P2.g.attributes.color.array;work.forEach((w,k)=>{
-    if(!reduce){w.u+=dt*(w.back?-w.sp*3:w.sp);
-      if(!w.back&&w.next<G&&w.u>=gateT[w.next]){ringBase[w.l*G+w.next].pulse=1;const bounce=(w.next===4||w.next===6)&&rnd()<.2;if(bounce)w.back=true;else w.next++;}
-      if(w.back&&w.u<=gateT[3]){w.back=false;w.u=gateT[3];w.next=4;}
-      if(w.u>=1){w.u=0;w.next=0;}}
+    if(!reduce){w.u+=dt*(w.back?-w.sp*2.2:w.sp);
+      if(!w.back&&w.next<G&&w.u>=gateT[w.next]){const r=ringBase[w.l*G+w.next];
+        if(r.st==='red'){r.st='blue';r.pop=1;w.next++;}                                   // 고쳐서 다시 통과 — 파랑
+        else if((w.next===4||w.next===6)&&rnd()<.25){r.st='red';r.pop=1;w.back=true;w.stop=gateT[w.next-1]-.03;} // 돌려보냄 — 빨강, 한 단계 앞으로
+        else w.next++;}
+      if(w.back){while(w.next>0&&w.u<gateT[w.next-1])w.next--; if(w.u<=w.stop)w.back=false;} // 거꾸로 지나간 관문은 다시 꺼진다
+      if(w.u>=1){for(let gi=0;gi<G;gi++)Object.assign(ringBase[w.l*G+gi],{green:1,st:0});w.u=0;w.next=0;}} // 다 채웠다 — 초록으로 빛나고 비운다
     lanes[w.l].getPointAt(Math.min(1,Math.max(0,w.u)),o);pa[k*3]=o.x;pa[k*3+1]=o.y+.06;pa[k*3+2]=o.z;
-    const foc=w.l===FOCUS_LEAD&&ch===3;const b=(.12+.88*F[3])*(w.back?.35:1)*(foc?1.4:1)*(w.u>.95?(1-w.u)/.05:1);ca[k*3]=ca[k*3+1]=ca[k*3+2]=Math.min(1,b);});
+    let b=(.12+.88*F[3])*(w.back?.35:1)*(w.u>.95?(1-w.u)/.05:1);b=Math.min(1,b);if(w.back){const rb=Math.min(1,b*2.4);ca[k*3]=rb;ca[k*3+1]=rb*.34;ca[k*3+2]=rb*.3;}else ca[k*3]=ca[k*3+1]=ca[k*3+2]=b;});
     P2.g.attributes.position.needsUpdate=P2.g.attributes.color.needsUpdate=true;}
   // (3) 저장소로 모이는 기록 · 올라가는 맥락
   {const pa=P3.g.attributes.position.array,ca=P3.g.attributes.color.array;ses.forEach((s,k)=>{if(!reduce){s.t+=dt*s.sp;if(s.t>1){if(!s.read)writeSector(s.p,s.phi,now);newRec(s);}}
