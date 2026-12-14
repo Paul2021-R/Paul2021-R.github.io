@@ -1,0 +1,10 @@
+{
+  "name": "paul2021-r-site",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w apps/site",
+    "build": "npm run build -w apps/site"
+  }
+}

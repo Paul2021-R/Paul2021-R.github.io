@@ -1,0 +1,38 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+---
+<Layout view="system" title="디자인 시스템">
+<main class="view pg" id="system">
+  <div class="sys">
+    <div><p class="eyebrow">Design System</p><h2 style="margin-top:8px">그래파이트에 호박 한 점</h2><p class="note" style="margin-top:12px">틀은 뒤로 물러나고 화면 · 도식 · 숫자가 앞에 섭니다. 호박색은 화면마다 한 곳에만 씁니다.</p></div>
+    <div><h3>색</h3>
+      <div class="ramp">
+        <div style="background:#FFFFFF;color:#555C60">0</div><div style="background:#F3F4F4;color:#555C60">50</div><div style="background:#E9EBEC;color:#555C60">100</div><div style="background:#DCDFE0;color:#555C60">200</div><div style="background:#BFC4C7;color:#1F2427">300</div><div style="background:#9AA1A5;color:#111416">400</div><div style="background:#697074;color:#fff">500</div><div style="background:#555C60;color:#fff">600</div><div style="background:#3F464A;color:#fff">700</div><div style="background:#2E3539;color:#fff">800</div><div style="background:#1F2427;color:#fff">900</div><div style="background:#111416;color:#fff">950</div>
+      </div>
+      <div class="ramp a"><div style="background:#F6EDE3;color:#8A470C">a100</div><div style="background:#E0A86A;color:#111416">a300</div><div style="background:#A8580F;color:#fff">a600</div><div style="background:#8A470C;color:#fff">a700</div></div>
+    </div>
+    <div><h3>글꼴</h3>
+      <div class="typo"><div><p class="sp1">가진 만큼으로</p><small>Pretendard · 한글과 본문 전부</small></div><div><p class="sp2"><i>53s → 200ms</i></p><small>Newsreader · 영문 눈썹 글과 크게 세우는 숫자만</small></div></div>
+    </div>
+    <div><h3>두 숫자 카드</h3><p class="note" style="margin-bottom:14px">숫자는 혼자 세우지 않습니다. 줄인 것과 지킨 것을 한 쌍으로 보입니다.</p>
+      <div class="pairs" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px"><div class="pair"><span class="who-t">예: 곁에</span><div class="two"><div><span class="v">−98<small>%</small></span><p class="k">그림 비용</p></div><div><span class="v">97<small>%</small></span><p class="k">AI 검수 정밀도</p></div></div></div><div class="pair"><span class="who-t">예: Traffic Dam</span><div class="two"><div><span class="v">1<small>대</small></span><p class="k">서버는 그대로</p></div><div><span class="v">200<small>ms</small></span><p class="k">p95, 53초에서</p></div></div></div></div>
+    </div>
+    <div><h3>움직임</h3>
+      <div class="rules">
+        <div><h4>대문</h4><ul><li>한 번 스크롤에 한 장면</li><li>장면마다 한 층만 밝아진다</li><li>전체가 위에서 천천히 돈다</li></ul></div>
+        <div><h4>페이지</h4><ul><li>제목은 한 줄씩 올라온다</li><li>카드 · 목록은 스크롤에 맞춰 떠오른다</li><li>케이스는 왼쪽이 붙고 세 칸이 차례로 켜진다</li></ul></div>
+        <div><h4>지킬 것</h4><ul><li>한 장면에 한 문장</li><li>글 뒤에는 어두운 막</li><li>움직임 줄이기 설정이면 전부 멈춘다</li></ul></div>
+      </div>
+    </div>
+    <div><h3>주소</h3>
+      <div class="tbl-wrap"><table class="map"><thead><tr><th>주소</th><th>화면</th><th>어디서</th></tr></thead><tbody>
+        <tr><td><code>/</code></td><td>대문 (3D)</td><td>github.io에 정적으로</td></tr>
+        <tr><td><code>/about</code> · <code>/portfolio</code></td><td>About · Portfolio</td><td>github.io에 정적으로</td></tr>
+        <tr><td><code>/resume</code> · <code>/resume?t=…</code></td><td>공통 이력서 · 회사별 이력서</td><td>공통본은 github.io 정적 · 회사별(<code>?t=</code>)만 Worker(KV · D1)</td></tr>
+        <tr><td><code>/blog</code> · <code>/{'{카테고리}'}/…html</code></td><td>글 목록 · 글</td><td>github.io(Astro 블로그). 글 주소는 지금 그대로</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <p class="path-tag">시안 전용 화면입니다. 실제 사이트에는 없습니다.</p>
+</main>
+</Layout>

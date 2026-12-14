@@ -1,0 +1,110 @@
+---
+import '../styles/site.css';
+import '../styles/post.css';
+
+interface Props { view: 'home' | 'about' | 'portfolio' | 'blog' | 'resume' | 'system' | 'post'; title?: string }
+const { view, title } = Astro.props;
+const nav = [
+  { v: 'home', href: '/', name: 'Home' },
+  { v: 'about', href: '/about', name: 'About' },
+  { v: 'portfolio', href: '/portfolio', name: 'Portfolio' },
+  { v: 'blog', href: '/blog', name: 'Blog' },
+  { v: 'resume', href: '/resume', name: 'Resume' },
+];
+const curView = view === 'post' ? 'blog' : view;
+const curName = curView === 'system' ? 'System' : nav.find((n) => n.v === curView)?.name;
+const email = 'ryu.axel@gmail.com';
+---
+<!doctype html>
+<html lang="ko" class={`v-${view}`}>
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/assets/images/favicon-32x32.png">
+  <link rel="alternate" type="application/atom+xml" title="Paul" href="/feed.xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title ? `${title} · Paul` : 'Paul — 빠르게, 틀림없이, 가진 만큼으로.'}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script is:inline>
+  /* 테마: auto(기본) · light · dark. auto는 시간대에서 대략의 위치를 잡아 일출~일몰이면 light, 아니면 dark다.
+     위치 권한을 묻지 않는다. 페이지가 그려지기 전에 적용해 반짝임을 막는다. */
+  (function(){
+    var Z={'Asia/Seoul':[37.57,126.98],'Asia/Tokyo':[35.68,139.69],'Asia/Shanghai':[31.23,121.47],'Asia/Hong_Kong':[22.32,114.17],'Asia/Taipei':[25.03,121.56],
+      'Asia/Singapore':[1.35,103.82],'Asia/Bangkok':[13.76,100.5],'Asia/Ho_Chi_Minh':[10.82,106.63],'Asia/Jakarta':[-6.2,106.85],'Asia/Manila':[14.6,120.98],
+      'Asia/Kolkata':[19.08,72.88],'Asia/Dubai':[25.2,55.27],'Europe/London':[51.51,-.13],'Europe/Paris':[48.86,2.35],'Europe/Berlin':[52.52,13.4],
+      'Europe/Amsterdam':[52.37,4.9],'Europe/Madrid':[40.42,-3.7],'Europe/Rome':[41.9,12.5],'Europe/Moscow':[55.76,37.62],'America/New_York':[40.71,-74.01],
+      'America/Toronto':[43.65,-79.38],'America/Chicago':[41.88,-87.63],'America/Denver':[39.74,-104.99],'America/Los_Angeles':[34.05,-118.24],
+      'America/Vancouver':[49.28,-123.12],'America/Mexico_City':[19.43,-99.13],'America/Sao_Paulo':[-23.55,-46.63],'Australia/Sydney':[-33.87,151.21],
+      'Australia/Melbourne':[-37.81,144.96],'Pacific/Auckland':[-36.85,174.76]};
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    var pos=Z[tz]||[37,-new Date().getTimezoneOffset()/4];
+    function sun(ms){var r=Math.PI/180,lat=pos[0],J=ms/864e5+2440587.5,n=Math.round(J-2451545.0008),Js=n-pos[1]/360,M=(357.5291+.98560028*Js)%360,
+      C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),L=(M+C+282.9372)%360,Jt=2451545+Js+.0053*Math.sin(M*r)-.0069*Math.sin(2*L*r),
+      sd=Math.sin(L*r)*Math.sin(23.4397*r),cd=Math.cos(Math.asin(sd)),cw=(Math.sin(-.833*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);
+      if(cw>1)return 0;if(cw<-1)return 1;var w=Math.acos(cw)/r/360;return[(Jt-w-2440587.5)*864e5,(Jt+w-2440587.5)*864e5];}
+    function today(now){var a=sun(now);if(a===0||a===1)return {day:a===1};
+      for(var k=-1;k<=1;k++){var b=sun(now+k*864e5);if(b&&b.length&&now>=b[0]&&now<b[1])return {day:true,rise:a[0],set:a[1]};}
+      return {day:false,rise:a[0],set:a[1]};}
+    var root=document.documentElement,mode='auto';
+    try{mode=localStorage.getItem('theme')||'auto';}catch(e){}
+    function apply(){var s=today(Date.now()),t=mode==='auto'?(s.day?'light':'dark'):mode;
+      root.dataset.theme=t;root.dataset.mode=mode;return s;}
+    apply();
+    window.__theme={get mode(){return mode;},set:function(m){mode=m;try{m==='auto'?localStorage.removeItem('theme'):localStorage.setItem('theme',m);}catch(e){}return apply();},apply:apply};
+    setInterval(function(){if(mode==='auto')apply();},60000);
+  })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  {import.meta.env.PROD && (
+  <script is:inline>
+  /* Google Analytics 4 — 배포 빌드에만 들어간다(개발 서버 방문은 세지 않는다). Jekyll 때처럼 Do Not Track이면 싣지 않는다. */
+  (function(){
+    var n=navigator,dnt=window.doNotTrack==='1'||n.doNotTrack==='1'||n.doNotTrack==='yes'||n.msDoNotTrack==='1';
+    if(dnt)return;
+    var id='G-YDPMMYNR6Y',s=document.createElement('script');
+    s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag=gtag;gtag('js',new Date());gtag('config',id);
+  })();
+  </script>
+  )}
+</head>
+<body>
+<header class="site" id="site"><div class="site-in">
+  <a class="logo" href="/">Paul<span>.</span></a>
+  <nav aria-label="사이트 메뉴">
+    {nav.map((n) => <a href={n.href} data-v={n.v} aria-current={n.v === curView ? 'page' : undefined}>{n.name}</a>)}
+  </nav>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="테마 바꾸기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="tmask"><rect width="24" height="24" fill="#fff"/><circle class="tm-c" cx="12" cy="12" r="6.5" fill="#000"/></mask></defs>
+      <g class="tm-rays">{[0,45,90,135,180,225,270,315].map((d) => <line x1="12" y1="2.2" x2="12" y2="4.6" transform={`rotate(${d} 12 12)`} />)}</g>
+      <circle class="tm-core" cx="12" cy="12" r="5" mask="url(#tmask)"/>
+      <path class="tm-hz" d="M3 17.5h18"/>
+    </svg>
+    <span class="tm-label" id="themeLabel">Auto</span>
+  </button>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav"><span class="cur" id="curName">{curName}</span><i aria-hidden="true"></i><span class="sr">메뉴 열기</span></button>
+</div></header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="모바일 메뉴">
+    {nav.map((n, i) => <a href={n.href} data-v={n.v} aria-current={n.v === curView ? 'page' : undefined}><span class="n">{String(i + 1).padStart(2, '0')}</span>{n.name}</a>)}
+  </nav>
+  <div class="mnav-foot"><button type="button" class="copy" data-v={email}>{email}</button><a href="https://github.com/Paul2021-R" target="_blank" rel="noopener">GitHub</a><a href="/system" data-v="system">디자인 시스템</a></div>
+</div>
+<slot />
+{view !== 'home' && (
+<footer class="site-foot"><div class="sf-in">
+  <div class="sf-who"><b>류한솔 <span>Hansol Ryu · Paul</span></b></div>
+  <ul class="sf-links">
+    <li><span>Email</span><button type="button" class="copy" data-v={email}>{email}</button></li>
+    <li><span>GitHub</span><a href="https://github.com/Paul2021-R" target="_blank" rel="noopener">github.com/Paul2021-R</a></li>
+    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/hansol-ryu-371581163/" target="_blank" rel="noopener">linkedin.com/in/hansol-ryu</a></li>
+  </ul>
+  <div class="sf-fine"><span class="sf-site">paul2021-r.github.io<a class="sys-chip" href="/system" aria-current={curView === 'system' ? 'page' : undefined}>디자인 시스템</a></span><span>© 2027 Hansol Ryu. All rights reserved.</span></div>
+</div></footer>
+)}
+<script>
+  import '../scripts/common.js';
+</script>
+</body>
+</html>

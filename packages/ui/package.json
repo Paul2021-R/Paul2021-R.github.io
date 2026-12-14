@@ -1,0 +1,10 @@
+{
+  "name": "@paul/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles/*": "./styles/*",
+    "./components/*": "./components/*"
+  },
+  "peerDependencies": { "astro": "^7.5.1" }
+}

@@ -1,0 +1,64 @@
+/* 데모: 블로그 글 화면. 시안에 없는 화면이라 같은 토큰으로 최소한만 짠다. */
+html.v-post #post{display:block}
+
+.prose{font-size:17px;line-height:1.85}
+.prose h2,.prose h3,.prose h4{letter-spacing:-.02em;line-height:1.35;margin:2.2em 0 .7em}
+.prose a{color:var(--point)}
+.prose img{max-width:100%;height:auto;border-radius:10px}
+.prose pre{background:var(--strong);color:var(--on-strong);padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6}
+.prose code{font-size:.9em}
+.prose :not(pre)>code{background:var(--surface);padding:.1em .35em;border-radius:5px}
+.prose blockquote{margin:1.4em 0;padding:.2em 1.2em;border-left:3px solid var(--line2);color:var(--text2)}
+.prose table{border-collapse:collapse;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 12px}
+.post-foot{margin-top:56px}
+.post-foot a{color:var(--text2);text-decoration:none}
+
+/* 글 화면 — 배경은 제자리, 본문 시트(둥근 윗모서리)가 덮으며 올라온다. 제목 띠는 메뉴 아래 고정, 시트 윗변을 따라 줄어든다 */
+html.v-post .pg{padding-top:var(--head,66px)}
+.pbg{--p:0;position:fixed;left:0;right:0;top:var(--head,66px);height:calc(var(--h0,45vh) + 28px);z-index:0;overflow:hidden}
+.pbg-ph{position:absolute;inset:-4%;background:var(--bg) center/cover no-repeat;transform:scale(calc(1 + var(--p) * .06));filter:brightness(calc(1 - var(--p) * .25))}
+.pbg-scrim{position:absolute;inset:0}
+.pbg.is-dark .pbg-scrim{background:radial-gradient(ellipse at 50% 50%,rgba(17,20,22,.55),rgba(17,20,22,.25) 70%)}
+.pbg.is-light .pbg-scrim{background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.6),rgba(255,255,255,.2) 70%)}
+.ptitle{--w:0;position:fixed;left:0;right:0;top:var(--head,66px);height:var(--h0,45vh);z-index:30;overflow:hidden;
+  /* 줄어들수록 유리판이 된다 — 메뉴 바 아래 두 번째 유리. 흐림도 같이 차오른다(큰 제목일 때 배경을 흐리지 않도록) */
+  background:rgba(255,255,255,calc(var(--w) * .55));
+  -webkit-backdrop-filter:blur(calc(var(--w) * 18px)) saturate(calc(1 + var(--w) * .6));backdrop-filter:blur(calc(var(--w) * 18px)) saturate(calc(1 + var(--w) * .6));
+  border-bottom:1px solid rgba(255,255,255,calc(var(--w) * .5));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(var(--w) * .7)),0 8px 28px rgba(17,20,22,calc(var(--w) * .07))}
+.ptitle.is-dark{--ink:#fff}.ptitle.is-light{--ink:var(--g950)}
+.pt-big{position:absolute;left:50%;top:50%;width:min(1000px,100%);text-align:center;color:var(--ink);padding:0 var(--gut);transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform}
+.pt-big .eyebrow{color:inherit;opacity:.8}
+.pt-h{font-size:clamp(32px,5.2vw,64px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:8px 0 10px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pt-sub{margin:0 0 8px;font-size:clamp(16px,1.6vw,19px);opacity:.88}
+.pt-big time{font-size:14px;opacity:.75}
+.pt-row{position:absolute;inset:0;margin:0 auto;max-width:1000px;padding:0 var(--gut);display:flex;align-items:center;gap:16px;opacity:0;pointer-events:none}
+.ptitle.min .pt-row{pointer-events:auto}
+.pt-cat{font-size:12.5px;font-weight:600;color:var(--point);white-space:nowrap}
+.pt-rt{margin:0;flex:1;min-width:0;color:var(--g950);font-size:clamp(16px,1.6vw,19px);font-weight:700;letter-spacing:-.02em;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pt-row time{font-size:13.5px;color:var(--g500);white-space:nowrap}
+.sheet{position:relative;z-index:10;margin-top:var(--h0,45vh);background:var(--page);border-radius:28px 28px 0 0;
+  box-shadow:0 -10px 40px rgba(17,20,22,.18);min-height:100vh}
+.sheet>.prose,.sheet>.post-foot{max-width:760px;margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+.sheet>.prose{padding-top:56px}
+.sheet>.post-foot{padding-bottom:0;margin-top:56px}
+/* 댓글(utterances) — 글 목록 링크 아래, 본문 폭에 맞춘다. iframe 높이는 utterances 가 직접 맞춘다 */
+.sheet>.comments{margin:40px max(var(--gut),calc((100% - 760px) / 2 + var(--gut))) 0;padding:32px 0 96px;border-top:1px solid var(--line);min-height:120px}
+.comments .utterances{max-width:none;margin:0}
+@media (max-width:640px){.pt-row{gap:10px}.pt-row time{display:none}.sheet{border-radius:22px 22px 0 0}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ptitle{background:rgba(14,16,18,calc(var(--w) * .5))}:root:not([data-theme="light"]) .pt-rt{color:var(--g100)}}
+
+/* 블로그 검색 */
+.bsearch{display:flex;align-items:center;gap:12px;margin:0 0 18px;border:1px solid var(--line2);border-radius:999px;padding:4px 18px;background:var(--page);transition:border-color .2s}
+.bsearch:focus-within{border-color:var(--text2)}
+.bsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:16px;height:44px}
+.bsearch input::placeholder{color:var(--text3)}
+.bcount{font-size:13px;color:var(--text3);white-space:nowrap}
+#bchips .chip{font:inherit;cursor:pointer}
+#bchips .chip:not(.on){background:transparent}
+.posts li[hidden]{display:none}
+.bempty{color:var(--text2);padding:28px 0}
+:root[data-theme="dark"] .ptitle{background:rgba(14,16,18,calc(var(--w) * .5))}:root[data-theme="dark"] .pt-rt{color:var(--g100)}

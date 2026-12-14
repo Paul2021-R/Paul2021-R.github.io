@@ -1,0 +1,15 @@
+{
+  "name": "@paul/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@paul/ui": "*",
+    "astro": "^7.5.1",
+    "three": "^0.187.0"
+  }
+}

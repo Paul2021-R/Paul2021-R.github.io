@@ -3,3 +3,7 @@
 .sass-cache
 _site
 Gemfile.lock
+# Astro 데모
+node_modules
+dist
+.astro

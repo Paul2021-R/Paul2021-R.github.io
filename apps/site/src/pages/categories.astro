@@ -1,0 +1,7 @@
+---
+import LegacyRedirect from '../components/LegacyRedirect.astro';
+import { getPosts } from '../lib/posts';
+
+const categories = [...new Set((await getPosts()).map((p) => p.category))];
+---
+<LegacyRedirect to="/blog" label="블로그" hash="category" categories={categories} />

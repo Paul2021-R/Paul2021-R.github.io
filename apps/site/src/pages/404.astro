@@ -1,0 +1,13 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+// GitHub Pages가 없는 주소에 /404.html 을 내준다. 'post' 화면을 빌려 메뉴 바를 그대로 쓴다.
+---
+<Layout view="post" title="페이지를 찾을 수 없습니다">
+<main class="view pg" id="post">
+  <section class="sec">
+    <div class="h-sec"><h3>페이지를 찾을 수 없습니다</h3><span>404</span></div>
+    <p class="lead">주소가 바뀌었거나 없어진 페이지입니다. 글을 찾고 있었다면 블로그에서 검색해 보세요.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px"><a class="btn" href="/blog">블로그로 →</a><a class="chip" href="/">처음으로</a></div>
+  </section>
+</main>
+</Layout>

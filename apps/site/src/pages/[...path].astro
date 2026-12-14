@@ -1,0 +1,48 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+import { render } from 'astro:content';
+import { getPosts, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // build.format 'file' 이 끝에 .html 을 붙인다
+  return posts.map((p) => ({ params: { path: p.url.slice(1).replace(/\.html$/, '') }, props: { post: p } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+
+// 배경: 메타데이터 banner.image → 없으면 기본 등대
+const DEFAULT_BG = '/images/lighthouse.webp';
+const banner = (post.data as { banner?: { image?: unknown } }).banner;
+const bg = typeof banner?.image === 'string' && banner.image.trim() ? banner.image.trim() : DEFAULT_BG;
+const subtitle = typeof post.data.subtitle === 'string' ? post.data.subtitle : undefined;
+const date = post.date.replaceAll('-', '.');
+---
+<Layout view="post" title={post.data.title}>
+<main class="view pg" id="post">
+  <!-- 배경은 제자리에 있고, 본문 시트가 그 위를 덮으며 올라온다 -->
+  <div class="pbg is-dark" id="pbg" data-bg={bg} style={`--bg:url("${bg}")`} aria-hidden="true"><div class="pbg-ph"></div><div class="pbg-scrim"></div></div>
+  <header class="ptitle is-dark" id="ptitlebar">
+    <div class="pt-big" id="ptbig">
+      <p class="eyebrow">{post.category}</p>
+      <h1 class="pt-h" id="ptitle">{post.data.title}</h1>
+      {subtitle && <p class="pt-sub">{subtitle}</p>}
+      <time>{date}</time>
+    </div>
+    <div class="pt-row" id="ptrow" aria-hidden="true">
+      <span class="pt-cat">{post.category}</span><p class="pt-rt">{post.data.title}</p><time>{date}</time>
+    </div>
+  </header>
+  <article class="sheet" id="sheet">
+    <div class="prose" id="prose"><Content /></div>
+    <p class="post-foot"><a href="/blog">← 글 목록</a></p>
+    <!-- 댓글: Jekyll 과 같은 저장소 · pathname 규칙이라 기존 스레드가 그대로 이어진다 -->
+    <section class="comments" id="comments" aria-label="댓글"
+      data-repo="Paul2021-R/blog-comments" data-issue-term="pathname" data-label="utterances"></section>
+  </article>
+</main>
+</Layout>
+<script>
+  import '../scripts/post-hero.js';
+  import '../scripts/post-comments.js';
+</script>
