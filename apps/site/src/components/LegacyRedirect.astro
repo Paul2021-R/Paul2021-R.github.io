@@ -1,0 +1,39 @@
+---
+// Jekyll 시절 주소를 새 자리로 넘기는 최소 페이지. 공용 레이아웃을 쓰지 않고, 검색에 잡히지 않게 noindex 한다.
+// hash: 옛 주소의 #앵커를 새 주소의 질의로 옮긴다.
+//   'category' — categories.html#AI · #h-AI → /blog?c=AI (아는 분류일 때만, 아니면 /blog)
+//   'tag'      — tags.html#Redis → /blog?q=Redis (블로그 검색이 태그까지 찾는다)
+//   없음       — #앵커를 그대로 붙여 넘긴다
+// label은 「~로」가 붙는 말로 준다(블로그 · 이력서).
+interface Props { to: string; label: string; hash?: 'category' | 'tag'; categories?: string[] }
+const { to, label, hash, categories = [] } = Astro.props;
+const canonical = new URL(to, Astro.site).href;
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{label}로 옮겼습니다 · Paul</title>
+  <link rel="canonical" href={canonical}>
+  <script is:inline define:vars={{ to, hash: hash ?? '', categories }}>
+    var dest = to, h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    if (h && hash === 'category') {
+      var name = h.replace(/^h-/, '').toLowerCase();
+      var hit = categories.find(function (c) { return c.toLowerCase() === name; });
+      if (hit) dest = to + '?c=' + encodeURIComponent(hit);
+    } else if (h && hash === 'tag') {
+      dest = to + '?q=' + encodeURIComponent(h);
+    } else if (!hash) {
+      dest = to + location.hash;
+    }
+    location.replace(dest);
+  </script>
+  <meta http-equiv="refresh" content={`0; url=${to}`}>
+</head>
+<body>
+  <p>이 페이지는 <a href={to}>{label}</a>로 옮겼습니다.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+---
+<Layout view="portfolio" title="Portfolio">
+<main class="view pg" id="portfolio">
+  <section class="sec" style="padding-bottom:8px"><p class="eyebrow">Selected Work</p><h1 class="big" style="margin-top:10px">조건이 결정이 되고,<br>결정이 숫자가 된 장면들.</h1></section>
+  <section class="case">
+    <div class="case-l">
+      <span class="lbl">CASE 01 · TRAFFIC DAM</span>
+      <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.15;letter-spacing:-.035em;font-weight:800">몰려드는 요청을<br>무너지지 않게 받아 내기</h2>
+      <p class="hero-num num">53s → 200ms<small>p95 응답 시간, VU 1,000 부하에서</small></p>
+      <div class="cprog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="steps">
+      <article class="step on" data-i="0"><span class="k">조건</span><h5>온프레미스 한 대, 스파이크는 예고 없이 옵니다.</h5><p>서버를 늘릴 수 없는 환경에서 갑작스러운 부하가 응답 시간을 53초까지 밀어 올렸습니다.</p><div class="kv"><div><b>53s</b><span>p95 시작점</span></div><div><b>600</b><span>코어당 VU</span></div></div></article>
+      <article class="step" data-i="1"><span class="k">결정</span><h5>받을 만큼만 받고, 넘치는 것은 빨리 돌려보냅니다.</h5><p>Token Bucket으로 들어오는 양을 묶고, Circuit Breaker와 Backpressure로 무너지는 연쇄를 끊었습니다. Nginx 앞단에서 한 번 더 거릅니다.</p><div class="kv"><div><b>3</b><span>방어 패턴</span></div><div><b>L7</b><span>앞단 차단</span></div></div></article>
+      <article class="step res" data-i="2"><span class="k">실측</span><h5>같은 서버, 같은 부하에서 200ms. 에러 없이.</h5><p>k6로 Spike와 Ramp-up을 다시 걸어 확인했습니다. 수평 확장 효율과 용량 산정 공식까지 남겼습니다.</p><div class="kv"><div><b>200ms</b><span>p95</span></div><div><b>0%</b><span>에러율</span></div><div><b>83%</b><span>확장 효율</span></div></div></article>
+    </div>
+  </section>
+  <section class="pj-grid">
+    <article class="pj w rv"><div class="shot">Snacks 화면 캡처 자리</div><div class="pj-b"><div class="rh"><h4>Snacks</h4><span class="it">Short Interactive Contents</span></div><p>당신의 말이 이야기가 되는 숏 인터랙티브 콘텐츠. 2027년 1월 정식 공개.</p>
+      <div class="pair"><div class="two"><div><span class="v">−96<small>%</small></span><p class="k">AI 처리 비용</p></div><div><span class="v">100<small>+</small></span><p class="k">자사 콘텐츠</p></div></div></div></div></article>
+    <article class="pj rv"><div class="shot">곁에 화면 캡처 자리</div><div class="pj-b"><div class="rh"><h4>곁에</h4><span class="it">Emotion Art Diary</span></div><p>일상 기록에 그림이 돌아오는 감정 아트 다이어리.</p>
+      <div class="pair"><div class="two"><div><span class="v">−98<small>%</small></span><p class="k">그림 비용</p></div><div><span class="v">97<small>%</small></span><p class="k">AI 검수 정밀도</p></div></div></div><a class="btn" href="/portfolio">웹 데모 열기 <span class="it">→</span></a></div></article>
+    <article class="pj rv"><div class="shot">Protostar 구성도 자리</div><div class="pj-b"><div class="rh"><h4>Protostar</h4><span class="it">Agentic AI Chatbot</span></div><p>구직자와 HR 담당자를 위한 AI 챗봇. NestJS와 FastAPI를 나눠 세웠습니다.</p>
+      <div class="pair"><div class="two"><div><span class="v">−73<small>%</small></span><p class="k">토큰</p></div><div><span class="v">PLG</span><p class="k">관측 스택</p></div></div></div></div></article>
+  </section>
+  <p class="src">Snacks · 곁에 수치는 seamtech.biz 공개 문구 기준, 그 밖의 수치는 기존 이력서 기준입니다.</p>
+  <p class="path-tag">paul2021-r.github.io/portfolio</p>
+</main>
+</Layout>

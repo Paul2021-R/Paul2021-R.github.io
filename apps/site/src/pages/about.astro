@@ -1,0 +1,67 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+// 기술 스택 — now: 지금 진행 중인 프로젝트에서 쓰는 것. 나머지는 실무 · 프로젝트에서 써 본 것
+const stack = [
+  { g: '언어', items: [['Kotlin',1],['TypeScript',1],['Python',1],['Swift',1],['Dart',1],['JavaScript'],['Java'],['C'],['C++']] },
+  { g: '백엔드', items: [['Spring Boot',1],['JPA / Hibernate',1],['NestJS',1],['FastAPI',1],['Spring Cloud Gateway'],['BullMQ'],['Socket.IO']] },
+  { g: '앱 · 화면', items: [['Flutter',1],['SwiftUI',1],['Next.js',1],['Astro',1],['Three.js',1],['NiceGUI',1],['Streamlit',1]] },
+  { g: '데이터 · 보안', items: [['PostgreSQL · pgvector',1],['Redis',1],['RabbitMQ',1],['SQLite',1],['libsodium',1],['MySQL'],['MariaDB'],['MongoDB'],['MinIO']] },
+  { g: '인프라 · 배포', items: [['k3s',1],['ArgoCD',1],['Helm',1],['Kustomize',1],['SOPS',1],['NGINX Gateway Fabric',1],['Docker',1],['Cloudflare R2 · Workers',1],['Tailscale',1],['MicroK8s'],['Jenkins'],['GitHub Actions'],['Nginx'],['AWS'],['GCP'],['NHN Cloud']] },
+  { g: '관측 · 부하', items: [['Prometheus',1],['Loki',1],['Grafana',1],['k6',1],['Locust',1]] },
+  { g: 'AI · 제품', items: [['OpenRouter',1],['Gemini',1],['DeepSeek',1],['LLM 품질 판정',1],['무보존(ZDR) 호출',1],['RAG'],['CAG'],['Agent · Tool-Use'],['Apple Vision OCR'],['Ollama'],['Hugging Face']] },
+  { g: 'AI · 작업 도구', items: [['Claude Code',1],['Antigravity',1],['Gemini',1],['OpenCode',1],['Claude Design',1],['MCP',1],['Cursor'],['Higgsfield'],['GPT Image'],['Seedance']] },
+];
+const building = [
+  { n: 'Snacks', tag: 'Seam Technologies', ic: '/images/projects/snacks.png', k: '숏 인터랙티브 콘텐츠', d: '당신의 말이 희로애락을 담은 이야기가 되어줍니다.', items: ['Kotlin','Spring Boot','FastAPI','Next.js PWA','PostgreSQL · pgvector','Redis','RabbitMQ','k3s','ArgoCD','SOPS','Cloudflare R2','OpenRouter · Gemini'] },
+  { n: '곁에', tag: 'Seam Technologies', ic: '/images/projects/gyeote.png', k: '감정 아트 다이어리, AI와 함께', d: '당신의 일상 기록에 색깔을 입혀, 아름다움으로 남겨 드립니다.', items: ['Flutter','SQLite','libsodium 종단 간 암호화','NestJS','PostgreSQL','Cloudflare R2 · Workers','Streamlit','Kustomize · SOPS','OpenRouter · ZDR'] },
+  { n: 'STOK', ic: '/images/projects/stok.png', tag: '협업', by: 'FeedLamb', k: '언어 학습 앱 · iOS 기술 데모', d: '숏폼에서 만난 문장을 공유 · 스크린샷 · Siri로 넣으면, AI가 바로 해설해 학습으로 이어 줍니다.', items: ['Swift 6','SwiftUI','App Intents','Share Extension','Vision OCR','NestJS','OpenRouter · ZDR','TestFlight','Tailscale'] },
+  { n: 'Phronesis', tag: 'Seam Technologies', ic: '/images/projects/phronesis.svg', k: '개인 업무 관리 서버', d: '할 일 · 알림 · 대시보드를 한곳에 모아, 시간을 어디에 쓰는지 판단하게 합니다. AI 에이전트도 같은 데이터로 일합니다.', items: ['Python','NiceGUI','PostgreSQL 17','REST API','MCP 서버','Web Push','홈랩 운영'] },
+  { n: 'Seam Stitch', tag: 'Seam Technologies', ic: '/images/projects/seam-stitch.svg', k: 'AI 개발 운영 체계', d: '작업을 작은 단계로 쪼개 AI 세션에 맡기고, 관문을 통과할 때만 다음으로 넘깁니다. Snacks · 곁에 · Phronesis · STOK에 같은 체계를 씁니다.', items: ['Python CLI','복합 모델 라우트 구조','bubblewrap 샌드박스','세션 상시 운영 (systemd · tmux)','세션 간 협업 (Chief · Lead)'] },
+  { n: '이 사이트', ic: '/images/projects/site.svg', k: '개인 사이트', items: ['Astro','Three.js','GitHub Pages','Cloudflare Workers'] },
+];
+---
+<Layout view="about" title="About">
+<main class="view pg" id="about">
+  <section class="ab-hero">
+    <div><p class="eyebrow">About</p><h1 class="big" style="margin-top:10px">가진 만큼으로,<br><em>더 빠르고 단단하게.</em></h1></div>
+    <p class="lead"><b>류한솔(Paul).</b> 한정된 자원 안에서 속도와 신뢰를 함께 얻을 수단을 찾고, 만들고, 다시 고치는 백엔드 엔지니어입니다. 지금은 Snacks와 곁에를 설계하고 만들고 있습니다.</p>
+  </section>
+  <section class="pairs xs" aria-label="줄인 것과 지킨 것">
+    <div class="pair rv"><span class="who-t">잼잼테라퓨틱스 · 메인 서버</span><div class="two"><div><span class="v">−40<small>%</small></span><p class="k">서버 비용</p></div><div><span class="v">30<small>ms</small></span><p class="k">응답 300ms에서</p></div></div></div>
+    <div class="pair rv"><span class="who-t">Traffic Dam · 온프레미스</span><div class="two"><div><span class="v">1<small>대</small></span><p class="k">서버는 그대로</p></div><div><span class="v">200<small>ms</small></span><p class="k">p95, 53초에서</p></div></div></div>
+    <div class="pair rv"><span class="who-t">Snacks</span><div class="two"><div><span class="v">−96<small>%</small></span><p class="k">AI 처리 비용</p></div><div><span class="v">=</span><p class="k">품질 그대로</p></div></div></div>
+    <div class="pair rv"><span class="who-t">곁에</span><div class="two"><div><span class="v">−98<small>%</small></span><p class="k">그림 비용</p></div><div><span class="v">97<small>%</small></span><p class="k">AI 검수 정밀도</p></div></div></div>
+  </section>
+  <section class="sec">
+    <div class="h-sec"><h3>질문은 같았고, 수단이 바뀌었습니다</h3><span>Means</span></div>
+    <ol class="means">
+      <li class="rv"><time>2019</time><h4>사회학 전공<small>사람과 조직을 읽는 눈</small></h4><p class="m">결정이 어떻게 내려지고 무엇을 걱정하는지 읽습니다.</p></li>
+      <li class="rv"><time>2021–23</time><h4>42서울<small>시스템 · 네트워크 · 컨테이너</small></h4><p class="m"><b>동료 리뷰</b>로 굴러가는 2년 2개월의 자율 학습.</p></li>
+      <li class="rv"><time>2024–25</time><h4>잼잼테라퓨틱스<small>메인 서버 개발</small></h4><p class="m"><b>구조 개선과 무중단 CI/CD</b>로 비용을 줄이고 응답을 10배 당겼습니다.</p></li>
+      <li class="rv"><time>2025–26</time><h4>Traffic Dam · Protostar<small>토스 러너스 하이 2기</small></h4><p class="m"><b>유량 제어와 차단기</b>로 서버 한 대에서 몰리는 요청을 받아 냈습니다.</p></li>
+      <li class="rv now"><time>2026–</time><h4>SeamTechnologies<small>설계와 구현</small></h4><p class="m"><b>사람의 눈 대신 관문</b>으로 같은 자원에서 더 많이, 덜 틀리게 만듭니다.</p></li>
+    </ol>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="h-sec"><h3>만든 것</h3><span>Projects</span></div>
+    <div class="cards">
+      <article class="card rv"><div class="rh"><h4>Snacks</h4><span class="yr">2026</span></div><p>답하면 이야기가 바뀌는 숏 인터랙티브 콘텐츠.</p><div class="tags"><span>인터랙티브</span><span>AI 파이프라인</span><span>다국어</span></div></article>
+      <article class="card rv"><div class="rh"><h4>곁에</h4><span class="yr">2026</span></div><p>하루 기록에 그림이 돌아오는 감정 아트 다이어리.</p><div class="tags"><span>이미지 생성</span><span>검수 파이프라인</span></div></article>
+      <article class="card rv"><div class="rh"><h4>Protostar · Traffic Dam</h4><span class="yr">2025</span></div><p>Agentic AI 챗봇과, 그 앞을 지키는 유량 제어.</p><div class="tags"><span>NestJS</span><span>FastAPI</span><span>Redis</span><span>RAG</span></div></article>
+      <article class="card rv"><div class="rh"><h4>핑크퐁과 잼잼 친구들</h4><span class="yr">2025</span></div><p>Google 창구 프로그램 7기 1위 게임의 서버.</p><div class="tags"><span>게임 서버</span><span>LLM</span></div></article>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="h-sec"><h3>기술 스택</h3><span>Stack</span></div>
+    <p class="stk-legend"><i></i>지금 쓰는 것<b></b>써 본 것</p>
+    <dl class="stk">
+      {stack.map((r) => (<div class="stk-row rv"><dt>{r.g}</dt><dd>{r.items.map(([t, now]) => <span class={now ? 'now' : undefined}>{t}</span>)}</dd></div>))}
+    </dl>
+    <div class="stk-build">
+      <h4>기술 스택 현황</h4>
+      <ul>{building.map((b) => (<li class="rv"><div class="sb-h">{b.ic ? <img src={b.ic} alt="" width="44" height="44" loading="lazy" /> : <span class="sb-ph" aria-hidden="true">{b.n.slice(0, 1)}</span>}<div><span class="sb-k">{b.k}</span><b>{b.n}</b></div></div><p class="sb-d">{b.d}</p><div class="sb-t">{b.tag && <em class="sb-tag">{b.tag}{b.by && <> · {b.by}</>}</em>}</div><div class="tags">{b.items.map((t) => <span>{t}</span>)}</div></li>))}</ul>
+    </div>
+  </section>
+  <p class="path-tag">paul2021-r.github.io/about</p>
+</main>
+</Layout>

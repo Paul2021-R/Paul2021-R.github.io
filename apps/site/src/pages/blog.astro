@@ -1,0 +1,50 @@
+---
+import Layout from '@paul/ui/components/Layout.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const counts = new Map<string, number>();
+for (const p of posts) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+const first = posts.at(-1)?.date.slice(0, 4);
+// 검색 대상: 제목 · 부제 · 분류 · 태그 · 요약(소문자로 미리 합쳐 둔다)
+const str = (v: unknown) => (typeof v === 'string' ? v : Array.isArray(v) ? v.join(' ') : '');
+const hay = (p: (typeof posts)[number]) => {
+  const d = p.data as Record<string, unknown>;
+  return [d.title, d.subtitle, p.category, d.tags, d['custom-excerpt']].map(str).join(' ').toLowerCase();
+};
+---
+<Layout view="blog" title="Blog">
+<main class="view pg" id="blog">
+  <section class="bhero">
+    <div class="ph" role="img" aria-label="푸른 시간대 바다 위 등대"></div><div class="glow"></div>
+    <div class="bhero-in">
+      <p class="eyebrow">Paul's Archives</p>
+      <h2><span class="ln"><span>만들고, 부딪히고,</span></span><span class="ln"><span>남긴 기록.</span></span></h2>
+      <p>백엔드 · 아키텍처 · AI. 실제로 만들며 막힌 자리와 풀어낸 방법을 씁니다.</p>
+      <div class="meta"><div><b>{posts.length}</b>posts</div><div><b>{first}–</b>since</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="bsearch" role="search">
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="제목 · 태그 · 요약에서 찾기" autocomplete="off" spellcheck="false">
+      <span class="bcount" id="bcount" aria-live="polite">{posts.length}편</span>
+    </div>
+    <div class="chips xs" id="bchips">
+      <button type="button" class="chip on" data-c="">전체<i>{posts.length}</i></button>
+      {cats.map(([c, n]) => <button type="button" class="chip" data-c={c}>{c}<i>{n}</i></button>)}
+    </div>
+    <ul class="posts" id="bposts">
+      {posts.map((p) => (
+        <li class="rv" data-c={p.category} data-h={hay(p)}><a href={p.url}><time>{p.date.replaceAll('-', '.')}</time><div><h4>{p.data.title}</h4><span class="cat">{p.category}</span></div><span class="go">→</span></a></li>
+      ))}
+    </ul>
+    <p class="bempty" id="bempty" hidden>맞는 글이 없습니다.</p>
+  </section>
+  <p class="path-tag">paul2021-r.github.io/blog · 글 주소는 지금 그대로(/{'{카테고리}'}/{'{연}'}/{'{월}'}/{'{일}'}/{'{슬러그}'}.html)</p>
+</main>
+</Layout>
+<script>
+  import '../scripts/blog-search.js';
+</script>

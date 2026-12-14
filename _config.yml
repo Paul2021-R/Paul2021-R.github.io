@@ -58,6 +58,14 @@ yat:
 exclude:
   - temp
   - temp/**/*
+  # Astro 사이트(apps · packages)와 그 도구는 Jekyll 빌드에서 뺀다
+  - apps
+  - packages
+  - docs
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
 
 # 디버그 로그를 더 보고 싶다면 true로 설정하세요
 # debug: false
