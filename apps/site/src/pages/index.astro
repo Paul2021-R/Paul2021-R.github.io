@@ -34,5 +34,7 @@ import Layout from '@paul/ui/components/Layout.astro';
 </Layout>
 <script>
   import '../scripts/home-3d.js';
-  import '../scripts/home-paging.js';
+  // 넘김: 트랙패드 · 마우스 기기는 home-wheel 이 한 손놀림에 한 장면, 터치 기기는 home-paging 이 손을 뗄 때 한 장면씩 넘긴다
+  if (matchMedia('(pointer: coarse)').matches) import('../scripts/home-paging.js');
+  else import('../scripts/home-wheel.js');
 </script>

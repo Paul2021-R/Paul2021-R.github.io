@@ -79,6 +79,8 @@ html.menu-open .site{background:transparent!important;border-color:transparent!i
 /* ── 대문(3D) ── */
 #home{color:var(--d-ink)}
 .stage{position:relative;height:600vh;scroll-snap-align:start}
+/* 대문: 장면 자리에 붙는다. 휠 · 트랙패드 넘김은 home-wheel, 터치는 home-paging 이 맡고, 스냅은 키보드 · 창 크기 변경 때 자리를 맞춘다 */
+html:has(#home .snaps){scroll-snap-type:y mandatory}
 .snaps{position:absolute;inset:0;pointer-events:none}
 .snaps i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
 .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--d-bg)}
