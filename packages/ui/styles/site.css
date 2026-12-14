@@ -121,10 +121,13 @@ html.menu-open .site{background:transparent!important;border-color:transparent!i
 #home .who a,#home .who .copy{border-color:var(--d-line)}
 .who .copy{background:none;border:0;border-bottom:1px solid var(--line);padding:0;font:inherit;cursor:pointer;text-align:left;color:inherit}
 .who .copy.done::after{content:" · 복사됨";opacity:.6}
-.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);font-size:12px;color:var(--d-ink3);letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
-.hint i{width:1px;height:30px;background:linear-gradient(var(--d-ink3),transparent);animation:dn 1.8s ease-in-out infinite}
+.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);font-size:12.5px;font-weight:650;color:var(--d-ink);letter-spacing:.16em;display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .4s;pointer-events:none}
+.hint svg{display:block;filter:drop-shadow(0 0 6px rgba(0,0,0,.5))}
+.hint .c1,.hint .c2{animation:hintc 1.6s ease-in-out infinite}
+.hint .c2{animation-delay:.18s}
+@keyframes hintc{0%,100%{opacity:.25;transform:translateY(-2px)}50%{opacity:1;transform:translateY(3px)}}
 @keyframes dn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:760px){.hint{display:none}}
+@media (max-width:760px){.hint{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);font-size:11px;gap:2px}.hint svg{width:18px;height:22px}.panels{bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}}
 .prog{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
 .prog i{width:3px;height:20px;border-radius:2px;background:var(--d-line);transition:background .4s,height .4s}
 .prog i.on{background:var(--d-ink);height:32px}
@@ -516,3 +519,11 @@ html.v-blog .site.ontop .theme-btn{color:rgba(243,244,244,.72);border-color:rgba
 .stk-build li .sb-h{align-items:center}
 .stk-build .sb-t:empty{display:block;height:0}
 .stk-build .sb-t .sb-tag{display:inline-block;margin:0}
+
+/* 대문 첫 화면: 키워드를 화면 한가운데 크게. 01부터는 왼쪽 자리로 */
+.pn.hero{width:calc(100vw - 2*var(--gut));max-width:none;align-items:center;text-align:center;justify-self:start}
+.pn.hero .ident{align-items:center;border-bottom:0;padding-bottom:0;margin-bottom:clamp(6px,1.6vh,18px)}
+.pn.hero .ident .ct{justify-content:center}
+.pn.hero h1{font-size:clamp(44px,min(8.6vw,12.5vh),140px);line-height:1.04;letter-spacing:-.05em}
+.pn.hero:not(.on){transform:translateY(-28px) scale(.96)}
+@media (max-width:760px){.pn.hero{max-width:none}.pn.hero h1{font-size:clamp(38px,11.5vw,56px)}}

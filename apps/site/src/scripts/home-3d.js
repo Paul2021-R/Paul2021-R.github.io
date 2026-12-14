@@ -15,7 +15,7 @@ placeSnaps();addEventListener('resize',placeSnaps);
 let chapter=0;
 const isHome=()=>document.documentElement.classList.contains('v-home');
 const progress=()=>{const r=stage.getBoundingClientRect();const span=stage.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span));};
-function setChapter(c){ if(c===chapter) return; if(!isHome()) return; chapter=c; panels.forEach((p,i)=>p.classList.toggle('on',i===c)); bars.forEach((b,i)=>b.classList.toggle('on',i===c)); hint.style.opacity=c===0?1:0; }
+function setChapter(c){ if(c===chapter) return; if(!isHome()) return; chapter=c; panels.forEach((p,i)=>p.classList.toggle('on',i===c)); bars.forEach((b,i)=>b.classList.toggle('on',i===c)); hint.style.opacity=c===0?1:.85; }
 
 let renderer;
 try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }catch(e){ document.getElementById('fb').style.display='flex'; addEventListener('scroll',()=>setChapter(Math.round(progress()*(NCH-1))),{passive:true}); }
