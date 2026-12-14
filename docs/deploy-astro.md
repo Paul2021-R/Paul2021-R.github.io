@@ -37,17 +37,4 @@ node scripts/check-post-urls.mjs            # 기본 경로 apps/site/dist
 2. [ ] Actions 탭에서 `pages build and deployment` 실행이 끝나는지 확인한다.
 3. [ ] 다시 Astro로 갈 때는 Source를 GitHub Actions로 되돌리고 워크플로를 수동 실행한다.
 
-되돌린 상태에서는 Jekyll이 `apps/`·`packages/`·`docs/`·`scripts/`도 처리한다. `.astro` 파일은 `---`로 시작해 Jekyll이 front matter가 있는 페이지로 읽고, `LegacyRedirect.astro`의 `define:vars={{ ... }}`는 Liquid 구문으로 해석된다. 경고로 끝날지 빌드 실패가 될지는 확인하지 않았다. 되돌리기를 설정 전환 하나로 확실히 하려면 병합 전에 `_config.yml`의 `exclude`에 아래를 더해 둔다.
-
-```yaml
-exclude:
-  - temp
-  - temp/**/*
-  - apps
-  - packages
-  - docs
-  - scripts
-  - node_modules
-  - package.json
-  - package-lock.json
-```
+`_config.yml`의 `exclude`에 `apps`·`packages`·`docs`·`scripts`·`node_modules`·`package.json`·`package-lock.json`이 들어 있어, 되돌린 상태의 Jekyll 빌드는 Astro 파일을 읽지 않는다(로컬 Jekyll 빌드로 확인, 산출물에 해당 디렉터리 0개).
