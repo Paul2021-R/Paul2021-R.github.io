@@ -42,11 +42,13 @@ html.v-post .pg{padding-top:var(--head,66px)}
 .pt-row time{font-size:13.5px;color:var(--g500);white-space:nowrap}
 .sheet{position:relative;z-index:10;margin-top:var(--h0,45vh);background:var(--page);border-radius:28px 28px 0 0;
   box-shadow:0 -10px 40px rgba(17,20,22,.18);min-height:100vh}
-.sheet>.prose,.sheet>.post-foot{max-width:760px;margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
+/* 본문 폭: 여백을 뺀 글자 폭이 --measure(한 줄 한글 약 44자). 화면이 넓어도 글 폭은 줄지 않는다 */
+.sheet{--measure:760px}
+.sheet>.prose,.sheet>.post-foot{max-width:calc(var(--measure) + 2 * var(--gut));margin-left:auto;margin-right:auto;padding-left:var(--gut);padding-right:var(--gut)}
 .sheet>.prose{padding-top:56px}
 .sheet>.post-foot{padding-bottom:0;margin-top:56px}
 /* 댓글(utterances) — 글 목록 링크 아래, 본문 폭에 맞춘다. iframe 높이는 utterances 가 직접 맞춘다 */
-.sheet>.comments{margin:40px max(var(--gut),calc((100% - 760px) / 2 + var(--gut))) 0;padding:32px 0 96px;border-top:1px solid var(--line);min-height:120px}
+.sheet>.comments{margin:40px max(var(--gut),calc((100% - var(--measure)) / 2)) 0;padding:32px 0 96px;border-top:1px solid var(--line);min-height:120px}
 .comments .utterances{max-width:none;margin:0}
 @media (max-width:640px){.pt-row{gap:10px}.pt-row time{display:none}.sheet{border-radius:22px 22px 0 0}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ptitle{background:rgba(14,16,18,calc(var(--w) * .5))}:root:not([data-theme="light"]) .pt-rt{color:var(--g100)}}
